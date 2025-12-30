@@ -1,0 +1,621 @@
+/* =========================================
+   MODERN "DIGIL KIDS" TEMASI - 2025
+   (Final Revize Edilmiş Sürüm)
+   ========================================= */
+
+/* 1. Google Fonts (Poppins) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* 2. Renk ve Stil Değişkenleri */
+:root {
+    /* Ana Renkler */
+    --primary-color: #FF6B6B;       /* Canlı Mercan (Ana Eylem Rengi) */
+    --primary-hover: #FF5252;       /* Hover Rengi */
+    --secondary-color: #4ECDC4;     /* Turkuaz (Fiyatlar ve Vurgular) */
+    
+    /* Metin Renkleri */
+    --text-dark: #2D3436;           /* Koyu Antrasit (Başlıklar) */
+    --text-body: #636E72;           /* Yumuşak Gri (Paragraflar) */
+    
+    /* Arka Plan Renkleri */
+    --bg-body: #F9FBFD;             /* Sayfa Arka Planı (Çok açık mavi-gri) */
+    --bg-white: #FFFFFF;            /* Kartlar ve Konteynırlar */
+    --bg-footer: #2D3436;           /* Footer Rengi */
+    
+    /* Gölgeler ve Kenarlıklar */
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08); /* Modern Kart Gölgesi */
+    --shadow-lg: 0 15px 35px rgba(255, 107, 107, 0.2); /* Hover Gölgesi */
+    
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    
+    --font-main: 'Poppins', sans-serif;
+}
+
+/* --- CSS Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Genel Sayfa Ayarları --- */
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-body);
+    color: var(--text-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3, h4 {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header ve Navigasyon --- */
+header {
+    background: var(--bg-white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+    padding: 15px 0;
+    backdrop-filter: blur(10px); /* Hafif buzlu cam efekti (destekleyen tarayıcılarda) */
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Header'ın içindeki .container'a özel kural */
+header .container {
+    max-width: 1400px;
+    display: flex;
+    /* Flexbox'ı etkinleştir! */
+    justify-content: space-between;
+    /* Öğeler arasına boşluk koy (logo sola, diğerleri sağa) */
+    align-items: center;
+    /* Öğeleri dikeyde ortala */
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+}
+
+nav ul li {
+    display: inline-block;
+    margin-left: 30px;
+}
+
+nav ul li a {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text-dark);
+    position: relative;
+}
+
+/* Menü Link Alt Çizgi Efekti */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+    width: 100%;
+}
+
+/* --- Hero (Karşılama) Bölümü --- */
+.hero {
+    /* Hafif bir gradyan arka plan */
+    background: linear-gradient(135deg, #FFF5F5 0%, #F0FFF4 100%);
+    min-height: 60vh;
+    /* Ekran yüksekliğinin en az %60'ı kadar yer kaplasın */
+    color: #333;
+    /* Metin rengi */
+
+    /* İçeriği dikey ve yatayda mükemmel ortalamak için Flexbox */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Metnin kendisini de ortala (mobil için önemli) */
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 35px;
+    color: var(--text-body);
+}
+
+/* --- Butonlar --- */
+.btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: 50px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 2px solid #eee;
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* --- Ürün Listesi ve Kartlar --- */
+.featured-products, 
+.product-list-section {
+    padding: 80px 0;
+    background-color: var(--bg-body);
+}
+
+.featured-products h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 50px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+}
+
+.product-card {
+    background-color: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.product-card .price {
+    display: block;
+    color: var(--secondary-color); /* Turkuaz Fiyat */
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.product-card .btn {
+    width: 100%;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+/* --- Ürün Detay Sayfası --- */
+.product-detail-section {
+    padding: 80px 0;
+    background-color: var(--bg-white);
+}
+
+.product-detail-layout {
+    display: flex;
+    gap: 50px;
+}
+
+.product-image-gallery {
+    flex: 1.2;
+}
+
+.main-product-image {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.thumbnail-images {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.thumbnail-images img {
+    width: 90px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.thumbnail-images img:hover {
+    opacity: 1;
+}
+
+
+.product-info {
+    flex: 1;
+    padding-top: 20px;
+}
+
+.product-info h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.product-info .detail-price {
+    font-size: 32px;
+    color: var(--secondary-color);
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.product-info .description {
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: var(--text-body);
+}
+
+.product-options select {
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-md);
+    font-family: var(--font-main);
+    font-size: 16px;
+    background-color: var(--bg-body);
+}
+
+.btn-add-to-cart {
+    background-color: #2ecc71; /* Sepet için özel yeşil */
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(46, 204, 113, 0.3);
+}
+
+.btn-add-to-cart:hover {
+    background-color: #27ae60;
+    box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+}
+
+/* --- Sayfa Başlıkları (Page Header) --- */
+.page-header {
+    background: linear-gradient(135deg, #FFF5F5 0%, #ffffff 100%);
+    padding: 60px 0;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* --- Filtreler (Sidebar) --- */
+.filters {
+    flex: 1;
+    background-color: var(--bg-white);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    align-self: flex-start;
+}
+
+.filters h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--bg-body);
+    padding-bottom: 10px;
+}
+
+.filters ul li a {
+    display: block;
+    padding: 8px 0;
+    color: var(--text-body);
+    font-weight: 500;
+}
+
+.filters ul li a:hover {
+    color: var(--primary-color);
+    transform: translateX(5px); /* Sağa kayma efekti */
+}
+
+/* --- DIGIL KIDS ÖZEL İLETİŞİM TASARIMI --- */
+
+/* 1. Başlık Alanı (Siyah yerine senin markanın tatlı geçişi) */
+.contact-header-branded {
+    background: linear-gradient(135deg, #FFF5F5 0%, #F0FFF4 100%); /* Senin Hero rengin */
+    padding: 60px 0;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 50px;
+}
+.contact-header-branded h1 {
+    color: #2D3436;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.contact-breadcrumb {
+    color: #888;
+    font-size: 14px;
+    font-weight: 500;
+}
+.contact-breadcrumb span {
+    color: #FF6B6B; /* Ana rengin */
+}
+
+/* 2. Sayfa Yapısı */
+.contact-page-bg {
+    background-color: #F9FBFD; /* Senin standart arka planın */
+    padding-bottom: 100px;
+}
+
+.contact-modern-grid {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* 3. Kart Tasarımları (Daha yumuşak köşeler) */
+.contact-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px; /* Daha yuvarlak, çocuksu hatlar */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Daha modern, yumuşak gölge */
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* Sol Taraf (Bilgiler) */
+.contact-info-box {
+    flex: 1;
+    min-width: 300px;
+    background-color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+/* Süsleme: Sol kartın tepesine renkli çizgi */
+.contact-info-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(to right, #FF6B6B, #4ECDC4);
+}
+
+.info-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #FFF0F0; /* İkon arkası çok uçuk pembe */
+    color: #FF6B6B; /* İkon rengi senin ana rengin */
+    border-radius: 50%; /* Yuvarlak ikon kutusu */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+.contact-card:hover .info-icon {
+    background-color: #FF6B6B;
+    color: #fff;
+}
+
+.info-content h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #2D3436;
+    font-weight: 600;
+}
+
+/* Sağ Taraf (Form) */
+.contact-form-box {
+    flex: 1.5;
+}
+
+.modern-input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #eee; /* Çerçeveyi biraz kalınlaştırdık */
+    border-radius: 12px; /* İnput köşeleri yuvarlandı */
+    font-size: 14px;
+    background-color: #fcfcfc;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Tıklayınca Çerçeve Rengi Değişsin */
+.modern-input:focus {
+    border-color: #4ECDC4; /* Odaklanınca Turkuaz olsun */
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.1);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+.modern-form-group {
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+/* --- İLETİŞİM BUTONU TAMİR KODU (KESİN ÇÖZÜM) --- */
+
+.btn-theme-submit, 
+.btn-green-submit { 
+    display: inline-block !important;      /* Kutu gibi davranmasını sağlar */
+    width: auto !important;                /* İçeriğe göre genişlesin */
+    background-color: #FF6B6B !important;  /* Mercan Kırmızısı */
+    color: #ffffff !important;             /* Beyaz Yazı */
+    
+    /* Butonu büyüten sihirli kısım burası: */
+    padding: 15px 45px !important;         
+    
+    border-radius: 50px !important;        /* Tam yuvarlak köşeler */
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    border: none !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* Sağ tarafa yaslamak için */
+    margin-top: 10px;
+}
+
+/* Üzerine gelince efekt */
+.btn-theme-submit:hover, 
+.btn-green-submit:hover {
+    background-color: #FF5252 !important; /* Biraz daha koyulaşsın */
+    transform: translateY(-3px);          /* Hafif yukarı zıplasın */
+}
+
+
+/* --- ADMIN PANELİ NAZİK BUTONLAR --- */
+
+/* Butonların yan yana durduğu kutu */
+.admin-nav-group {
+    display: flex;
+    gap: 15px; /* Butonlar arası boşluk */
+    align-items: center;
+}
+
+/* Genel Buton Yapısı */
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* İkon ile yazı arası boşluk */
+    padding: 10px 20px;
+    border-radius: 50px; /* Tam yuvarlak kenarlar */
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+/* 1. Mavi Buton (Kullanıcılar / Admin Ekle İçin) */
+.admin-btn-blue {
+    background-color: #E3F2FD; /* Çok açık mavi zemin */
+    color: #1565C0;            /* Koyu mavi yazı */
+}
+.admin-btn-blue:hover {
+    background-color: #1565C0;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(21, 101, 192, 0.2);
+}
+
+/* 2. Yeşil Buton (Ürün Ekle vb. İçin) */
+.admin-btn-green {
+    background-color: #E8F5E9; /* Çok açık yeşil zemin */
+    color: #2E7D32;            /* Koyu yeşil yazı */
+}
+.admin-btn-green:hover {
+    background-color: #2E7D32;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+/* 3. Kırmızı Buton (Çıkış İçin) */
+.admin-btn-red {
+    background-color: #FFEBEE; /* Çok açık kırmızı zemin */
+    color: #C62828;            /* Koyu kırmızı yazı */
+}
+.admin-btn-red:hover {
+    background-color: #C62828;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(198, 40, 40, 0.2);
+}
+
+/* --- Logo Stilleri --- */
+
+/* Logo bağlantısını kapsayan alan */
+.logo {
+    display: flex;          /* Logoyu dikey olarak ortalamaya yardımcı olur */
+    align-items: center;
+    padding: 5px 0;         /* Üstten ve alttan biraz boşluk bırakır */
+    text-decoration: none;  /* Varsa alt çizgiyi kaldırır */
+}
+
+/* Logo görselinin kendisi */
+.logo img {
+    height: 50px;  /* Logonun yüksekliğini belirler. Bu değeri menünüze göre artırıp azaltabilirsiniz. */
+    width: auto;   /* Genişliği, yüksekliğe göre otomatik ve orantılı olarak ayarlar */
+    display: block; /* Görüntünün altındaki istenmeyen boşlukları kaldırır */
+    
+    /* Eğer görselin kenarlarında hala çok fazla boşluk kalırsa,
+       bu boşlukları CSS ile "kırpmak" için şu özelliği açabilirsiniz: */
+    object-fit: cover;
+    /* width: 150px; /* Kırpma için sabit bir genişlik vermeniz gerekebilir */
+}
